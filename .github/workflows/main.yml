@@ -11,7 +11,7 @@ jobs:
           java-version: 17
       - run: wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/gradle.zip
       - run: unzip -q /tmp/gradle.zip -d /tmp
-      - run: unzip -o MyLauncher2.zip
+      - run: unzip -o MyLauncher3.zip
       - run: /tmp/gradle-8.7/bin/gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
