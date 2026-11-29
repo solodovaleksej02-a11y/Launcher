@@ -9,11 +9,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: ‘8.7’
+      - run: wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/gradle.zip
+      - run: unzip -q /tmp/gradle.zip -d /tmp
       - run: unzip -o MyLauncher.zip
-      - run: gradle assembleDebug
+      - run: /tmp/gradle-8.7/bin/gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: launcher-apk
